@@ -21,11 +21,11 @@ import java.util.logging.Logger;
  * @see org.java_websocket.server.WebSocketServer
  */
 @ExtensionMethod({WebsocketExtension.class, HashMapExtension.class})
-public abstract class AChatServer extends WebSocketServer {
+public abstract class WebsocketServer extends WebSocketServer {
     private final HashMap<String, WebSocket> sessionList = new HashMap<>();
-    private static final Logger LOGGER = Logger.getLogger(AChatServer.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(WebsocketServer.class.getName());
 
-    public AChatServer(InetSocketAddress address) {
+    public WebsocketServer(InetSocketAddress address) {
         super(address);
     }
 
