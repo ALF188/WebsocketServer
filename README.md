@@ -1,5 +1,5 @@
 # WebsocketServer
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.alf188/WebsocketServer)](https://central.sonatype.com/)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.alf188/WebsocketServer)](https://central.sonatype.com/artifact/io.github.alf188/WebsocketServer)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
 
 A simple Java Websocket server extended from https://github.com/tootallnate/java-websocket
