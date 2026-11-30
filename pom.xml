@@ -11,7 +11,7 @@
     <!-- 1. Required Project Metadata -->
     <name>WebsocketServer</name>
     <description>A lightweight Java WebSocket server library.</description>
-    <url>https://github.com</url>
+    <url>https://github.com/ALF188/WebsocketServer</url>
 
     <licenses>
         <license>
@@ -22,17 +22,18 @@
 
     <developers>
         <developer>
-            <name>Your Name</name>
-            <email>your.email@example.com</email>
+            <name>Adam Felder</name>
+            <email>alf@alfindustries.uk</email>
             <organization>io.github.alf188</organization>
-            <organizationUrl>https://github.com</organizationUrl>
+            <organizationUrl>https://github.com/ALF188</organizationUrl>
         </developer>
     </developers>
 
     <scm>
-        <connection>scm:git:git://://github.com</connection>
-        <developerConnection>scm:git:ssh://github.com:alf188/WebsocketServer.git</developerConnection>
-        <url>https://github.com</url>
+        <connection>scm:git:https://github.com/ALF188/WebsocketServer.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/ALF188/WebsocketServer.git</developerConnection>
+        <url>https://github.com/ALF188/WebsocketServer</url>
+        <tag>HEAD</tag>
     </scm>
 
     <properties>
@@ -64,6 +65,52 @@
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.11.2</version>
+                <configuration>
+                    <doclint>none</doclint>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>3.2.7</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
             <plugin>
                 <groupId>org.sonatype.central</groupId>
                 <artifactId>central-publishing-maven-plugin</artifactId>

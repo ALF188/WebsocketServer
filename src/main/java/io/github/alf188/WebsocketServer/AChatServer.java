@@ -16,6 +16,10 @@ import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Websocket server with enhanced client details
+ * @see org.java_websocket.server.WebSocketServer
+ */
 @ExtensionMethod({WebsocketExtension.class, HashMapExtension.class})
 public abstract class AChatServer extends WebSocketServer {
     private final HashMap<String, WebSocket> sessionList = new HashMap<>();
@@ -24,6 +28,7 @@ public abstract class AChatServer extends WebSocketServer {
     public AChatServer(InetSocketAddress address) {
         super(address);
     }
+
 
     @Override
     public void onOpen(WebSocket conn, ClientHandshake handshake) {
@@ -60,6 +65,10 @@ public abstract class AChatServer extends WebSocketServer {
         System.out.println("Server started on " + getAddress().getHostName()+":"+getPort());
     }
 
+    /**
+     * Gets session list of current connections
+     * @return Session list
+     */
     public HashMap<String, WebSocket> getSessionList() {
         return sessionList;
     }
