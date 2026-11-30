@@ -15,11 +15,27 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '26'
           distribution: 'temurin'
           cache: maven
 
       - name: Build with Maven
-        run: mvn --batch-mode clean verify
+        run: mvn --batch-mode clean verify -Dgpg.skip=true
+
+      - name: Upload compiled JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: WebsocketServer
+          path: target/*.jar
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/*.jar
+          generate_release_notes: true
+          fail_on_unmatched_files: true
