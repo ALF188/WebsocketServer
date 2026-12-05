@@ -17,7 +17,7 @@ public class MessageHandler {
     /**
      * Prepares message to send
      * @param messageType Type of message
-     * @param session Websocket connection
+     * @param session WebSocket connection
      * @param message Data for message
      * @return JSON object of outgoing message in a String
      */
@@ -30,7 +30,7 @@ public class MessageHandler {
     /**
      * Prepares message to send
      * @param messageType Type of message
-     * @param user User object of outgoing message
+     * @param user {@link User} object of outgoing message
      * @param message Data for message
      * @return JSON object of outgoing message in a String
      */
@@ -43,7 +43,7 @@ public class MessageHandler {
     /**
      * Prepares message to send
      * @param messageType Type of message
-     * @param session Websocket connection
+     * @param session WebSocket connection
      * @param message Object being sent
      * @return JSON object of outgoing message in a String
      */
@@ -55,7 +55,7 @@ public class MessageHandler {
     /**
      * Prepares message to send
      * @param messageType Type of message
-     * @param user User object of outgoing message
+     * @param user {@link User} object of outgoing message
      * @param message Object being sent
      * @return JSON object of outgoing message in a String
      */
